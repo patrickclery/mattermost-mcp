@@ -184,6 +184,19 @@ export class MattermostClient {
     return response.json() as Promise<UserProfile>;
   }
   
+  async searchUsers(term: string): Promise<User[]> {
+    const url = `${this.baseUrl}/users/search`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: this.headers,
+      body: JSON.stringify({ term }),
+    });
+    if (!response.ok) {
+      throw new Error(`Failed to search users: ${response.status} ${response.statusText}`);
+    }
+    return response.json() as Promise<User[]>;
+  }
+
   // Direct message channel methods
   async createDirectMessageChannel(userId: string): Promise<Channel> {
     const url = `${this.baseUrl}/channels/direct`;
